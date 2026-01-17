@@ -172,6 +172,41 @@ void led_init(void)
 	LED.GPIO_PinConfig.GPIO_PinNumber = 13;
 	GPIO_Init(&LED);	
 }
+
+void Check_USB_Bus_State(void)
+{
+    uint8_t d_plus = (GPIOA->IDR & GPIO_PIN_12) ? 1 : 0;
+    uint8_t d_minus = (GPIOA->IDR & GPIO_PIN_11) ? 1 : 0;
+
+    if (d_plus == 1 && d_minus == 0) {
+        //printf("State: J (Idle)\n");
+        BSP_LED_On(LED_GREEN);
+        BSP_LED_Off(LED_RED);
+        BSP_LED_Off(LED_ORANGE);
+        BSP_LED_Off(LED_BLUE);
+    } 
+    else if (d_plus == 0 && d_minus == 1) {
+        //printf("State: K (Resume)\n");
+        BSP_LED_On(LED_RED);
+        BSP_LED_Off(LED_GREEN);
+        BSP_LED_Off(LED_ORANGE);
+        BSP_LED_Off(LED_BLUE);
+    } 
+    else if (d_plus == 0 && d_minus == 0) {
+        //printf("State: SE0 (Reset)\n");
+        BSP_LED_On(LED_ORANGE);
+        BSP_LED_Off(LED_RED);
+        BSP_LED_Off(LED_GREEN);
+        BSP_LED_Off(LED_BLUE);
+    }
+    else {
+        //printf("State: SE1 (Illegal/Error)\n");
+        BSP_LED_On(LED_BLUE);
+        BSP_LED_Off(LED_ORANGE);
+        BSP_LED_Off(LED_RED);
+        BSP_LED_Off(LED_GREEN);
+    }
+}
 /**
   * @brief  Main program
   * @param  None
@@ -207,17 +242,10 @@ int main(void)
 
   /* Start Device Process */
   USBD_Start(&USBD_Device);
-  
+
   while (1)
   {
-    // HAL_Delay(100);
-
-    // /* Toggle LEDs */
-    // BSP_LED_Toggle(LED1);
-    // BSP_LED_Toggle(LED2);
-    // BSP_LED_Toggle(LED3);
-    // BSP_LED_Toggle(LED4);
-    // HAL_Delay(100);
+    Check_USB_Bus_State();
   }
 }
 

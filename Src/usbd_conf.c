@@ -200,7 +200,7 @@ void HAL_PCD_SuspendCallback(PCD_HandleTypeDef * hpcd)
   */
 void HAL_PCD_ResumeCallback(PCD_HandleTypeDef * hpcd)
 {
-  GPIOD->ODR |= ( 1 << 14); /* red */
+  //GPIOD->ODR |= ( 1 << 14); /* red */
   USBD_LL_Resume(hpcd->pData);
 }
 
@@ -571,7 +571,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
   if (GPIO_Pin == WAKEUP_BUTTON_PIN)
   {
-    GPIOD->ODR ^= ( 1 << 12); /* green */
+    //GPIOD->ODR ^= ( 1 << 12); /* green */
     //BSP_LED_Toggle(LED_GREEN);
     //return;
     if ((((USBD_HandleTypeDef *) hpcd.pData)->dev_remote_wakeup == 1) &&
@@ -595,7 +595,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
       HAL_PCD_ActivateRemoteWakeup((&hpcd));
 
       /* Remote wakeup delay */
-      HAL_Delay(10);
+      HAL_Delay(2);
 
       /* Disable Remote wakeup */
       HAL_PCD_DeActivateRemoteWakeup((&hpcd));

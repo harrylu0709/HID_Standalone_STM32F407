@@ -136,12 +136,12 @@ USBD_StatusTypeDef USBD_StdDevReq(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef
           break;
 
         case USB_REQ_SET_FEATURE:
-          GPIOD->ODR |= ( 1 << 15); /* blue */
+          //GPIOD->ODR |= ( 1 << 15); /* blue */
           USBD_SetFeature(pdev, req);
           break;
 
         case USB_REQ_CLEAR_FEATURE:
-          GPIOD->ODR &= ~(1 << 15); /* blue *///BSP_LED_Off(LED_BLUE);
+          //GPIOD->ODR &= ~(1 << 15); /* blue *///BSP_LED_Off(LED_BLUE);
           USBD_ClrFeature(pdev, req);
           break;
 
@@ -268,7 +268,7 @@ USBD_StatusTypeDef USBD_StdEPReq(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef 
       switch (req->bRequest)
       {
         case USB_REQ_SET_FEATURE:
-          GPIOD->ODR |= ( 1 << 15); /* blue */
+          //GPIOD->ODR |= ( 1 << 15); /* blue */
           switch (pdev->dev_state)
           {
             case USBD_STATE_ADDRESSED:
@@ -302,7 +302,7 @@ USBD_StatusTypeDef USBD_StdEPReq(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef 
           break;
 
         case USB_REQ_CLEAR_FEATURE:
-          GPIOD->ODR &= ~(1 << 15); /* blue */
+          //GPIOD->ODR &= ~(1 << 15); /* blue */
           switch (pdev->dev_state)
           {
             case USBD_STATE_ADDRESSED:

@@ -161,7 +161,8 @@ void OTG_FS_WKUP_IRQHandler(void)
 {
   if ((&hpcd)->Init.low_power_enable)
   {
-    BSP_LED_On(LED_ORANGE);
+    //BSP_LED_On(LED_ORANGE);
+    GPIOD->ODR ^= (1<<13);
     /* Reset SLEEPDEEP bit of Cortex System Control Register */
     SCB->SCR &=
       (uint32_t) ~
